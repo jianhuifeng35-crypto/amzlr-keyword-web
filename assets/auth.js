@@ -55,7 +55,10 @@
         window.location.replace(appUrl('tool/'));
         return;
       }
-      const { data, error } = await client.auth.signUp(credentials);
+      const { data, error } = await client.auth.signUp({
+        ...credentials,
+        options: { emailRedirectTo: 'https://amzlr.com/' }
+      });
       if (error) throw error;
       if (data.session) {
         window.location.replace(appUrl('tool/'));
