@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="提交关键词分析任务并查看处理状态">
+  <title>任务工作台｜AMZLR 关键词作战台</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="page-container header-inner">
+      <a class="brand" href="./" aria-label="AMZLR 关键词作战台">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-text"><strong>AMZLR</strong><small>关键词作战台</small></span>
+      </a>
+      <div class="header-actions">
+        <span class="user-email" id="user-email"></span>
+        <button class="button button-ghost button-small" id="logout-button" type="button">退出登录</button>
+      </div>
+    </div>
+  </header>
+  <main class="page-container page-main">
+    <section class="page-heading">
+      <div><p class="eyebrow">Keyword Operations</p><h1>任务工作台</h1><p class="muted">提交 ASIN 和广告报表，系统会生成关键词作战总表。</p></div>
+      <div class="api-indicator" id="api-indicator" data-state="checking"><span class="status-dot" aria-hidden="true"></span><span id="api-status-text">正在验证即时接口</span></div>
+    </section>
+    <section class="panel submit-panel" aria-labelledby="submit-title">
+      <div class="panel-heading">
+        <div><span class="step-number">01</span><div><h2 id="submit-title">新建分析任务</h2><p>填写产品信息并上传 Amazon 商品推广搜索词报告。</p></div></div>
+        <span class="file-limit">支持 XLSX / CSV，最大 20 MB</span>
+      </div>
+      <form id="task-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="asin">ASIN</label>
+            <input id="asin" name="asin" type="text" maxlength="10" autocomplete="off" placeholder="例如 B09V366BDY" required>
+            <p class="field-hint">10 位，以 B0 开头；输入会自动转为大写。</p><p class="field-error" id="asin-error"></p>
+          </div>
+          <div class="field">
+            <label for="product-price">当前售价（美元）</label>
+            <div class="input-prefix"><span>$</span><input id="product-price" name="productPrice" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="29.99" required></div>
+            <p class="field-error" id="product-price-error"></p>
+          </div>
+          <div class="field">
+            <label for="target-acos">目标 ACoS</label>
+            <div class="input-suffix"><input id="target-acos" name="targetAcos" type="number" min="0.01" max="100" step="0.01" inputmode="decimal" placeholder="30" required><span>%</span></div>
+            <p class="field-error" id="target-acos-error"></p>
+          </div>
+          <div class="field">
+            <label for="run-mode">分析规模</label>
+            <select id="run-mode" name="runMode" required><option value="sample20">20 词试运行</option><option value="full200">200 词正式分析</option></select>
+            <p class="field-hint">首次使用建议先跑 20 词。</p>
+          </div>
+        </div>
+        <div class="upload-field">
+          <input id="report-file" name="reportFile" type="file" accept=".xlsx,.csv" required>
+          <label class="upload-box" for="report-file">
+            <span class="upload-icon" aria-hidden="true">↥</span>
+            <span class="upload-copy"><strong id="upload-title">选择广告报表</strong><small id="upload-detail">点击选择 .xlsx 或 .csv 文件</small></span>
+            <span class="button button-secondary button-small">浏览文件</span>
+          </label>
+          <p class="field-error" id="report-file-error"></p>
+        </div>
+        <div class="form-footer">
+          <div class="notice notice-compact" id="task-notice" role="status" aria-live="polite" hidden></div>
+          <button class="button button-primary" id="task-submit" type="submit"><span class="button-label">提交分析任务</span><span class="button-spinner" aria-hidden="true"></span></button>
+        </div>
+      </form>
+    </section>
+    <section class="panel tasks-panel" aria-labelledby="tasks-title">
+      <div class="panel-heading panel-heading-compact">
+        <div><span class="step-number">02</span><div><h2 id="tasks-title">我的任务</h2><p>每 30 秒自动刷新，也可随时手动刷新。</p></div></div>
+        <button class="button button-secondary button-small" id="refresh-button" type="button">刷新任务</button>
+      </div>
+      <div class="tasks-table-wrap">
+        <table class="tasks-table"><thead><tr><th>提交时间</th><th>ASIN</th><th>分析规模</th><th>状态</th><th>结果</th></tr></thead><tbody id="tasks-body"><tr><td colspan="5"><div class="table-message">正在加载任务…</div></td></tr></tbody></table>
+      </div>
+      <div class="mobile-task-list" id="mobile-task-list"></div>
+    </section>
+  </main>
+  <footer class="app-footer"><div class="page-container">AMZLR 关键词作战台 · 数据仅对当前登录账号可见</div></footer>
+  <script src="../vendor/supabase.js"></script><script src="../assets/config.js"></script><script src="../assets/common.js"></script><script src="../assets/tool.js"></script>
+</body>
+</html>
