@@ -6,6 +6,6 @@
     inboxBucket: 'keyword-task-inbox',
     maxUploadBytes: 20 * 1024 * 1024,
     githubProjectPath: '/amzlr-keyword-web',
-    apiOrigin: 'https://api.amzlr.com:18443'
+    apiOrigin: 'https://api.amzlr.com'
   });
 })();
